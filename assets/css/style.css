@@ -1,0 +1,3025 @@
+/* ===== ATU Connect — TikTok Style Design System ===== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+/* ===== CSS Variables ===== */
+:root {
+    --atu-bordo: #8B1538;
+    --atu-bordo-hover: #6B1029;
+    --atu-bordo-light: #D4A5B5;
+    --atu-bordo-ghost: rgba(139, 21, 56, 0.06);
+    --atu-black: #1a1a1a;
+    --atu-text: #1a1a1a;
+    --atu-text-secondary: rgba(26, 26, 26, 0.5);
+    --atu-text-tertiary: rgba(26, 26, 26, 0.34);
+    /* Brand aliases for backward compat */
+    --tk-red: var(--atu-bordo);
+    --tk-red-hover: var(--atu-bordo-hover);
+    --tk-cyan: #ffffff;
+    --tk-black: var(--atu-black);
+    --tk-text: var(--atu-text);
+    --tk-text-secondary: var(--atu-text-secondary);
+    --tk-text-tertiary: var(--atu-text-tertiary);
+    --tk-bg: #ffffff;
+    --tk-bg-secondary: #f8f8f8;
+    --tk-bg-hover: rgba(139, 21, 56, 0.04);
+    --tk-border: #e8e0e3;
+    --tk-border-light: #f4f1f2;
+    --tk-shadow: rgba(0, 0, 0, 0.06);
+    --tk-sidebar-width: 240px;
+    --tk-sidebar-collapsed: 72px;
+    --tk-radius-sm: 4px;
+    --tk-radius: 8px;
+    --tk-radius-lg: 12px;
+    --tk-radius-xl: 16px;
+    --tk-radius-full: 999px;
+    --tk-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --tk-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Global Reset ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] { display: none !important; }
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--tk-font);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--tk-text);
+    background: var(--tk-bg);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img, video {
+    display: block;
+    max-width: 100%;
+}
+
+svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* ===== App Shell Layout ===== */
+.app-shell {
+    display: grid;
+    grid-template-columns: var(--tk-sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--tk-bg);
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 8px 20px 16px;
+    border-right: 1px solid var(--tk-border-light);
+    background: var(--tk-bg);
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 100;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: var(--tk-radius-full);
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background: var(--tk-border);
+}
+
+.content-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Brand / Logo ===== */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 12px;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--atu-text);
+}
+
+.brand span {
+    color: var(--atu-bordo);
+    background: linear-gradient(135deg, var(--atu-bordo), var(--atu-bordo-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== Search Bar ===== */
+.sidebar-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 14px;
+    margin: 0 0 12px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    transition: var(--tk-transition);
+}
+
+.sidebar-search:focus-within {
+    outline: 1.5px solid var(--atu-bordo-light);
+    box-shadow: 0 0 0 3px rgba(139, 21, 56, 0.08);
+}
+
+.sidebar-search svg {
+    width: 18px;
+    height: 18px;
+    color: var(--tk-text-secondary);
+    stroke-width: 2.5;
+}
+
+.sidebar-search input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--tk-text);
+    outline: none;
+}
+
+.sidebar-search input::placeholder {
+    color: var(--tk-text-secondary);
+}
+
+/* ===== Sidebar Navigation ===== */
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 16px;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: var(--tk-radius);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tk-text);
+    transition: var(--tk-transition);
+    position: relative;
+}
+
+.side-link:hover {
+    background: var(--tk-bg-hover);
+}
+
+.side-link.is-active {
+    color: var(--tk-red);
+}
+
+.side-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 24px;
+    border-radius: 0 4px 4px 0;
+    background: var(--atu-bordo);
+}
+
+.side-link svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2;
+}
+
+.side-link.is-active svg {
+    stroke-width: 2.5;
+    fill: rgba(139, 21, 56, 0.08);
+}
+
+/* ===== Suggested Users Section ===== */
+.sidebar-suggested {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--tk-border-light);
+}
+
+.sidebar-suggested h2 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tk-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 12px 10px;
+}
+
+.suggested-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-radius: var(--tk-radius);
+    transition: var(--tk-transition);
+}
+
+.suggested-user:hover {
+    background: var(--tk-bg-hover);
+}
+
+.suggested-user strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tk-text);
+    line-height: 1.3;
+}
+
+.suggested-user small {
+    display: block;
+    font-size: 12px;
+    color: var(--tk-text-secondary);
+    line-height: 1.3;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 8px 24px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.topbar h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tk-text);
+    letter-spacing: -0.3px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.utility-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--tk-radius-full);
+    border: 1px solid var(--tk-border);
+    background: var(--tk-bg);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tk-text);
+    transition: var(--tk-transition);
+}
+
+.utility-pill:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.utility-pill svg {
+    width: 18px;
+    height: 18px;
+}
+
+.topbar-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--tk-radius-full);
+    overflow: hidden;
+    background: var(--tk-bg-secondary);
+    transition: var(--tk-transition);
+}
+
+.topbar-avatar:hover {
+    box-shadow: 0 0 0 2px var(--tk-border);
+}
+
+.notify-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    background: transparent;
+    color: var(--tk-text);
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.notify-button:hover {
+    background: var(--tk-bg-hover);
+}
+
+.notify-button svg {
+    width: 22px;
+    height: 22px;
+}
+
+#notificationCount {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--tk-radius-full);
+    background: var(--atu-bordo);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 5px;
+    box-shadow: 0 1px 4px rgba(139, 21, 56, 0.35);
+}
+
+/* ===== Notification Panel ===== */
+.notification-panel {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    z-index: 60;
+    width: 360px;
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-lg);
+    background: var(--tk-bg);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+.notification-item {
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tk-border-light);
+    transition: var(--tk-transition);
+}
+
+.notification-item:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.notification-item:last-child {
+    border-bottom: 0;
+}
+
+.notification-item strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tk-text);
+    text-transform: capitalize;
+    margin-bottom: 2px;
+}
+
+.notification-item p {
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+    line-height: 1.4;
+}
+
+.notification-item.all {
+    text-align: center;
+    color: var(--atu-bordo);
+    font-weight: 600;
+}
+
+/* ===== Page Content ===== */
+.page {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 24px 0 48px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: var(--tk-radius-sm);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tk-transition);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--tk-red);
+    color: #fff;
+    border-color: var(--tk-red);
+}
+
+.btn-primary:hover {
+    background: var(--tk-red-hover);
+    border-color: var(--tk-red-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--tk-text);
+    border-color: var(--tk-border);
+}
+
+.btn-outline:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--tk-text);
+    border: 0;
+}
+
+.btn-ghost:hover {
+    background: var(--tk-bg-hover);
+}
+
+/* ===== Panels / Cards ===== */
+.panel {
+    background: var(--tk-bg);
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-lg);
+    padding: 24px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--tk-text-secondary);
+}
+
+.empty-state h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tk-text);
+    margin-bottom: 8px;
+}
+
+/* ===== Forms ===== */
+label {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tk-text);
+}
+
+input, textarea, select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-sm);
+    background: var(--tk-bg);
+    color: var(--tk-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: var(--tk-transition);
+}
+
+textarea {
+    height: auto;
+    min-height: 120px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--tk-text-tertiary);
+    box-shadow: 0 0 0 2px rgba(22, 24, 35, 0.06);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--tk-text-secondary);
+}
+
+/* ===== Feed ===== */
+.feed-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.feed-hero h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tk-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-menu {
+    position: relative;
+}
+
+.filter-options {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 70;
+    display: none;
+    min-width: 160px;
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-lg);
+    background: var(--tk-bg);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 6px;
+}
+
+.filter-menu:focus-within .filter-options,
+.filter-menu:hover .filter-options {
+    display: grid;
+}
+
+.filter-options a {
+    border-radius: var(--tk-radius);
+    color: var(--tk-text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: var(--tk-transition);
+}
+
+.filter-options a:hover,
+.filter-options a.is-active {
+    background: var(--tk-bg-secondary);
+    color: var(--atu-bordo);
+}
+
+/* ===== TikTok Feed / Vertical Reels ===== */
+.vertical-feed {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+}
+
+.tiktok-feed {
+    gap: 0;
+    min-height: calc(100vh - 84px);
+    scroll-snap-type: y mandatory;
+    scroll-padding-block: 50vh;
+}
+
+.feed-card {
+    position: relative;
+    width: min(680px, 100%);
+    border-radius: var(--tk-radius-xl);
+    overflow: hidden;
+    background: var(--tk-bg);
+    animation: riseIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tiktok-feed .feed-card {
+    min-height: calc(100vh - 84px);
+    display: grid;
+    align-content: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    transform: scale(0.95);
+    opacity: 0.4;
+    filter: saturate(0.7);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease, filter 0.4s ease;
+}
+
+.tiktok-feed .feed-card.is-active-reel {
+    transform: scale(1);
+    opacity: 1;
+    filter: saturate(1);
+}
+
+.tiktok-feed .feed-card.is-before-reel {
+    transform: translateY(-12px) scale(0.94);
+}
+
+.tiktok-feed .feed-card.is-after-reel {
+    transform: translateY(12px) scale(0.94);
+}
+
+/* ===== Reel Card Layout ===== */
+.reel-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    gap: 16px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    align-items: center;
+}
+
+.tiktok-feed .reel-card {
+    grid-template-columns: minmax(0, min(380px, calc(100vw - 380px))) 72px;
+    justify-content: center;
+    width: min(520px, 100%);
+    min-height: calc(100vh - 84px);
+}
+
+.reel-card .post-author,
+.reel-card .media-slider,
+.reel-card .post-copy,
+.reel-card .quick-comment,
+.reel-card .owner-actions {
+    grid-column: 1;
+}
+
+.reel-card .reel-actions {
+    grid-column: 2;
+    grid-row: 2 / span 3;
+    align-self: end;
+}
+
+/* ===== Post Author ===== */
+.post-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 10px;
+}
+
+.post-author strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.post-author span:not(.post-avatar) {
+    display: block;
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+    font-weight: 500;
+}
+
+.reel-card .post-author {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    z-index: 10;
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    padding: 0;
+}
+
+.reel-card .post-author span:not(.post-avatar) {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== Avatars ===== */
+.post-avatar, .comment-avatar, .mini-avatar {
+    display: inline-grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: var(--tk-radius-full);
+    color: #fff;
+    background: linear-gradient(135deg, var(--atu-bordo), var(--atu-bordo-light));
+    font-weight: 700;
+}
+
+.post-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+}
+
+.comment-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+}
+
+.mini-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+}
+
+.post-avatar img, .comment-avatar img, .mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== Media Slider ===== */
+.media-slider {
+    position: relative;
+    width: min(560px, 100%);
+    aspect-ratio: 9 / 16;
+    min-height: 480px;
+    max-height: min(76vh, 780px);
+    overflow: hidden;
+    border-radius: var(--tk-radius-lg);
+    background: #000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.tiktok-feed .media-slider {
+    width: min(380px, calc(100vw - 380px));
+    height: min(68vh, 640px);
+    min-height: 380px;
+    max-height: 640px;
+    aspect-ratio: 9 / 16;
+    box-shadow: none;
+}
+
+.media-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.media-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: #000;
+}
+
+.media-slide img, .media-slide video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.media-placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, var(--atu-bordo), #4a1020);
+}
+
+.placeholder-art {
+    display: grid;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    font-size: 18px;
+    transition: var(--tk-transition);
+}
+
+.slider-btn:hover {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.slider-btn.prev {
+    left: 10px;
+}
+
+.slider-btn.next {
+    right: 10px;
+}
+
+/* ===== Post Copy / Caption ===== */
+.post-copy {
+    width: min(560px, 100%);
+    padding: 14px 2px 0;
+}
+
+.tiktok-feed .post-copy {
+    position: relative;
+    z-index: 5;
+    margin-top: -140px;
+    min-height: 140px;
+    width: min(380px, calc(100vw - 380px));
+    padding: 40px 16px 14px;
+    border-radius: 0 0 var(--tk-radius-lg) var(--tk-radius-lg);
+    color: #fff;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+}
+
+.tiktok-feed .post-copy h2,
+.tiktok-feed .post-copy p {
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tiktok-feed .post-copy p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tiktok-feed .tags span {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: auto;
+}
+
+.post-copy h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.post-copy p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tk-text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== Tags ===== */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+}
+
+.tags span {
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: var(--tk-bg-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.tags span:hover {
+    background: var(--tk-border-light);
+}
+
+/* ===== Reel Actions (Right Side Buttons) ===== */
+.reel-actions {
+    display: grid;
+    gap: 12px;
+    justify-items: center;
+    padding-bottom: 8px;
+}
+
+.tiktok-feed .reel-actions {
+    align-self: center;
+    padding: 0;
+    gap: 14px;
+}
+
+.author-action {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 64px;
+    margin-bottom: 4px;
+}
+
+.author-action .post-avatar {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.author-plus {
+    position: absolute;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: var(--tk-radius-full);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--tk-red);
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.round-action {
+    display: grid;
+    width: 52px;
+    min-height: 64px;
+    place-items: center;
+    gap: 2px;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.round-action:hover {
+    transform: scale(1.05);
+}
+
+.round-action svg {
+    width: 26px;
+    height: 26px;
+}
+
+.round-action span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tk-text-secondary);
+}
+
+.round-action.is-liked svg {
+    fill: var(--atu-bordo);
+    stroke: var(--atu-bordo);
+}
+
+.round-action.is-liked span {
+    color: var(--atu-bordo);
+}
+
+.round-action.is-favorited svg {
+    fill: var(--tk-text);
+    stroke: var(--tk-text);
+}
+
+/* ===== Quick Comment ===== */
+.quick-comment {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    width: min(560px, 100%);
+    margin-top: 10px;
+}
+
+.tiktok-feed .quick-comment {
+    width: min(380px, calc(100vw - 380px));
+    margin-top: 10px;
+}
+
+.quick-comment input {
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    border-color: transparent;
+    height: 40px;
+}
+
+.quick-comment input:focus {
+    border-color: var(--tk-border);
+    box-shadow: none;
+}
+
+/* ===== Reel Navigation (Fixed Arrows) ===== */
+.reel-nav {
+    position: fixed;
+    right: clamp(16px, 2.5vw, 36px);
+    top: 50%;
+    z-index: 55;
+    display: grid;
+    gap: 14px;
+    transform: translateY(-50%);
+}
+
+.reel-nav button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: var(--tk-bg);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+    transition: var(--tk-transition);
+}
+
+.reel-nav button:hover {
+    color: var(--atu-bordo);
+    background: var(--tk-bg-secondary);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* ===== Owner Actions ===== */
+.owner-actions {
+    margin-top: 10px;
+}
+
+/* ===== Post Detail Page ===== */
+.post-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) minmax(300px, 0.5fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.comments-panel {
+    padding: 20px;
+}
+
+.comment-list {
+    display: grid;
+    gap: 14px;
+}
+
+.comment-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.comment-item:last-child {
+    border-bottom: 0;
+}
+
+.comment-item strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.comment-item p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+    line-height: 1.4;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    color: var(--atu-bordo);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ===== Teammates / Tinder-style ===== */
+.teammate-stage {
+    position: relative;
+    min-height: 720px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--tk-radius-xl);
+    background: var(--tk-bg-secondary);
+    padding: clamp(20px, 4vw, 40px);
+}
+
+.team-card {
+    position: absolute;
+    inset: 28px 0 auto;
+    margin: 0 auto;
+    width: min(460px, 100%);
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.96);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.team-card.is-active-reel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.team-card .post-author,
+.team-card .quick-comment,
+.team-card .reel-actions {
+    display: none;
+}
+
+.team-card .media-slider {
+    width: 100%;
+    min-height: 480px;
+    border-radius: var(--tk-radius-lg);
+}
+
+.team-card .post-copy {
+    position: relative;
+    z-index: 2;
+    margin-top: -170px;
+    min-height: 170px;
+    padding: 20px;
+    border-radius: 0 0 var(--tk-radius-lg) var(--tk-radius-lg);
+    color: #fff;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.8));
+}
+
+.team-card .post-copy h2 {
+    color: #fff;
+    font-size: 20px;
+}
+
+.team-card .post-copy p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.team-card .tags span {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.team-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.tinder-action {
+    display: grid;
+    width: 60px;
+    height: 60px;
+    place-items: center;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: var(--tk-bg);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.tinder-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tinder-action.pass, .tinder-action.like {
+    width: 76px;
+    height: 76px;
+}
+
+.tinder-action.like {
+    color: #fff;
+    background: var(--atu-bordo);
+}
+
+.tinder-action.like:hover {
+    background: var(--atu-bordo-hover);
+}
+
+.tinder-action svg {
+    width: 28px;
+    height: 28px;
+}
+
+.swiped-left {
+    transform: translateX(-120%) rotate(-10deg) !important;
+    opacity: 0 !important;
+    transition: 0.3s ease;
+}
+
+.swiped-right {
+    transform: translateX(120%) rotate(10deg) !important;
+    opacity: 0 !important;
+    transition: 0.3s ease;
+}
+
+/* ===== Gallery ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: var(--tk-radius-lg);
+    background: var(--tk-bg);
+    border: 1px solid var(--tk-border-light);
+    transition: var(--tk-transition);
+}
+
+.gallery-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.thumb {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    color: var(--atu-bordo);
+    background: var(--tk-bg-secondary);
+    font-size: 42px;
+    font-weight: 900;
+    overflow: hidden;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-meta {
+    padding: 14px;
+}
+
+.gallery-meta h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.gallery-meta p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+}
+
+.gallery-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.7fr);
+    gap: 24px;
+    padding: 20px;
+}
+
+.gallery-detail-media {
+    min-height: 420px;
+    border-radius: var(--tk-radius-lg);
+    overflow: hidden;
+    background: #000;
+}
+
+.gallery-detail-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.detail-list {
+    display: grid;
+    gap: 10px;
+}
+
+.detail-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.detail-list dt {
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+}
+
+.detail-list dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ===== Profile Page ===== */
+.profile-tiktok {
+    display: grid;
+    gap: 16px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 8px 0 12px;
+}
+
+.profile-avatar-wrap {
+    position: relative;
+    display: inline-grid;
+    margin: 0;
+}
+
+.avatar.xl {
+    width: 168px;
+    height: 168px;
+    margin: 0;
+    border-radius: var(--tk-radius-full);
+    font-size: 56px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, var(--atu-bordo), var(--atu-bordo-light));
+}
+
+.avatar.xl img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.add-fab {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--tk-radius-full);
+    color: #fff;
+    background: var(--tk-red);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    border: 2px solid #fff;
+    transition: var(--tk-transition);
+}
+
+.add-fab:hover {
+    background: var(--tk-red-hover);
+    transform: scale(1.05);
+}
+
+.profile-main {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding-top: 8px;
+    text-align: left;
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-name-row h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.profile-name-row .muted {
+    font-size: 15px;
+    color: var(--tk-text-secondary);
+    margin: 0;
+}
+
+.profile-stats-inline {
+    display: flex;
+    gap: 28px;
+    margin: 4px 0;
+}
+
+.profile-stats-inline strong {
+    font-size: 16px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.profile-stats-inline span {
+    font-size: 16px;
+    color: var(--tk-text);
+}
+
+.profile-action-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.profile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border-radius: var(--tk-radius-sm);
+    background: var(--tk-bg-secondary);
+    color: var(--tk-text);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--tk-border);
+    transition: var(--tk-transition);
+}
+
+.profile-cta:hover {
+    background: var(--tk-bg-hover);
+}
+
+.profile-ghost-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    color: var(--tk-text);
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.profile-ghost-btn:hover {
+    background: var(--tk-bg-hover);
+}
+
+.profile-ghost-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.profile-bio-block p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--tk-text);
+}
+
+.profile-location {
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+    margin-top: 2px;
+}
+
+.profile-skill-strip {
+    justify-content: flex-start;
+    margin: 4px 0;
+}
+
+.profile-skill-strip span {
+    background: var(--atu-bordo-ghost);
+    color: var(--atu-bordo);
+    border-color: rgba(139, 21, 56, 0.12);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: var(--tk-bg);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--tk-transition);
+}
+
+.social-links a:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.social-links a svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Profile Tabs */
+.profile-tabs-tiktok {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid var(--tk-border-light);
+    margin-top: 8px;
+}
+
+.profile-tabs-tiktok a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tk-text-secondary);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: var(--tk-transition);
+}
+
+.profile-tabs-tiktok a:hover {
+    color: var(--tk-text);
+}
+
+.profile-tabs-tiktok a.is-active {
+    color: var(--tk-text);
+    border-bottom-color: var(--tk-text);
+}
+
+/* Profile Sort Strip */
+.profile-sort-strip {
+    display: flex;
+    justify-content: flex-end;
+    gap: 2px;
+    margin: -42px 0 14px;
+}
+
+.profile-sort-strip button {
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--tk-radius);
+    background: transparent;
+    color: var(--tk-text-secondary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.profile-sort-strip button:hover {
+    color: var(--tk-text);
+    background: var(--tk-bg-hover);
+}
+
+.profile-sort-strip .is-active {
+    background: var(--tk-bg);
+    color: var(--tk-text);
+    box-shadow: inset 0 0 0 1px var(--tk-border);
+}
+
+/* Profile Post Grid */
+.profile-post-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.profile-tile {
+    position: relative;
+    aspect-ratio: 0.78;
+    border-radius: var(--tk-radius);
+    overflow: hidden;
+    background: var(--tk-bg-secondary);
+    transition: var(--tk-transition);
+}
+
+.profile-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.profile-tile img,
+.profile-tile video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-tile span {
+    display: none;
+}
+
+.profile-tile::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.4));
+}
+
+/* ===== Notifications Page ===== */
+.notifications-layout {
+    display: grid;
+    gap: 16px;
+}
+
+.notification-row {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: var(--tk-radius-lg);
+    background: var(--tk-bg);
+    border: 1px solid var(--tk-border-light);
+    transition: var(--tk-transition);
+}
+
+.notification-row:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.notification-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: var(--tk-radius-full);
+    color: #fff;
+    background: var(--atu-bordo);
+}
+
+.notification-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== Chat ===== */
+.chat-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-lg);
+    min-height: calc(100vh - 120px);
+    overflow: hidden;
+    background: var(--tk-bg);
+}
+
+.match-list {
+    background: var(--tk-bg-secondary);
+    border-right: 1px solid var(--tk-border-light);
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.match-list h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    padding: 0 4px;
+}
+
+.match-list a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--tk-radius);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tk-text);
+    transition: var(--tk-transition);
+    margin-bottom: 2px;
+}
+
+.match-list a:hover,
+.match-list a.active {
+    background: var(--tk-bg);
+    color: var(--atu-bordo);
+}
+
+.chat-window {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--tk-bg);
+}
+
+.chat-window h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 4px;
+    margin-bottom: 12px;
+}
+
+.message {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 18px 18px 18px 4px;
+    background: var(--tk-bg-secondary);
+    font-size: 14px;
+    line-height: 1.4;
+    align-self: flex-start;
+}
+
+.message.mine {
+    border-radius: 18px 18px 4px 18px;
+    background: var(--atu-bordo);
+    color: #fff;
+    align-self: flex-end;
+}
+
+.message small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-bottom: 3px;
+}
+
+.message-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--tk-border-light);
+}
+
+.message-form input {
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    border-color: transparent;
+}
+
+.message-form input:focus {
+    border-color: var(--tk-border);
+    box-shadow: none;
+}
+
+/* ===== Auth Pages (Login / Register) ===== */
+.guest-page {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    background: var(--tk-bg);
+}
+
+.auth-shell {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 80px);
+    width: 100%;
+    padding: 20px;
+}
+
+.auth-card {
+    width: min(440px, 100%);
+    padding: 40px 32px;
+    border-radius: var(--tk-radius-xl);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.auth-card .muted {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.form-card {
+    width: min(600px, 100%);
+    padding: 32px;
+}
+
+.narrow {
+    margin: 0 auto;
+}
+
+.form-hint {
+    font-size: 12px;
+    color: var(--tk-text-secondary);
+    margin: -8px 0 12px;
+}
+
+/* ===== Settings ===== */
+.settings-card {
+    max-width: 560px;
+}
+
+.setting-row, .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--tk-border-light);
+}
+
+.setting-row:first-of-type {
+    border-top: 0;
+}
+
+.setting-row strong {
+    font-size: 15px;
+    font-weight: 600;
+    display: block;
+}
+
+.setting-row p {
+    font-size: 13px;
+    color: var(--tk-text-secondary);
+    margin: 2px 0 0;
+}
+
+/* Toggle Switch */
+.theme-switch {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.theme-switch span {
+    display: block;
+    width: 50px;
+    height: 28px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-border);
+    position: relative;
+    transition: var(--tk-transition);
+}
+
+.theme-switch span::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 2px;
+    left: 2px;
+    border-radius: var(--tk-radius-full);
+    background: #fff;
+    transition: transform 0.22s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.theme-switch input:checked + span {
+    background: var(--atu-bordo);
+}
+
+.theme-switch input:checked + span::after {
+    transform: translateX(22px);
+}
+
+/* ===== Skill Picker ===== */
+.skill-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border: 0;
+    padding: 0;
+    margin: 12px 0;
+}
+
+.skill-picker legend {
+    width: 100%;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.skill-picker label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    border: 1px solid var(--tk-border);
+    border-radius: var(--tk-radius-full);
+    padding: 7px 14px;
+    background: var(--tk-bg);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.skill-picker label:hover {
+    background: var(--tk-bg-secondary);
+}
+
+.skill-picker input {
+    width: auto;
+    height: auto;
+}
+
+.skill-dropdown {
+    display: grid;
+    justify-items: center;
+}
+
+.skill-dropdown select {
+    max-width: 400px;
+    min-height: 140px;
+    border-radius: var(--tk-radius);
+    padding: 10px;
+}
+
+/* ===== Modal ===== */
+.modal-shell {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.modal-card {
+    position: relative;
+    width: min(520px, 100%);
+    padding: 28px;
+    border-radius: var(--tk-radius-xl);
+    background: var(--tk-bg);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+.modal-card h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.modal-card > p {
+    font-size: 14px;
+    color: var(--tk-text-secondary);
+    margin-bottom: 20px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 0;
+    border-radius: var(--tk-radius-full);
+    color: var(--tk-text);
+    background: var(--tk-bg-secondary);
+    cursor: pointer;
+    transition: var(--tk-transition);
+}
+
+.modal-close:hover {
+    background: var(--tk-bg-hover);
+}
+
+.modal-form {
+    display: grid;
+    gap: 4px;
+}
+
+.current-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px dashed var(--tk-border);
+    border-radius: var(--tk-radius);
+    color: var(--atu-bordo);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 90;
+    padding: 12px 18px;
+    border-radius: var(--tk-radius);
+    color: #fff;
+    background: var(--tk-black);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: toastIn 0.3s ease;
+}
+
+@keyframes toastIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== Error / Success Messages ===== */
+.error, .success {
+    padding: 10px 14px;
+    border-radius: var(--tk-radius);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.error {
+    color: #d93025;
+    background: #fce8e8;
+}
+
+.success {
+    color: #137333;
+    background: #e6f4ea;
+}
+
+/* ===== Skeleton / Loading ===== */
+.page-skeleton,
+.skeleton-block,
+.skeleton-line,
+.skeleton-chip {
+    position: relative;
+    overflow: hidden;
+}
+
+.page-skeleton::before,
+.skeleton-block::before,
+.skeleton-line::before,
+.skeleton-chip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.skeleton-block {
+    min-height: 100px;
+    border-radius: var(--tk-radius-lg);
+    background: var(--tk-bg-secondary);
+}
+
+.skeleton-line {
+    height: 12px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+}
+
+.skeleton-chip {
+    width: 80px;
+    height: 32px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+}
+
+@keyframes shimmer {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ===== Loader ===== */
+.loader {
+    width: min(480px, calc(100% - 32px));
+    margin: 16px auto 0;
+    display: grid;
+    place-items: center;
+    color: var(--tk-text-secondary);
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+}
+
+/* ===== Misc Utilities ===== */
+.muted {
+    color: var(--tk-text-secondary);
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.check input {
+    width: auto;
+    height: auto;
+}
+
+.inline-edit-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    color: var(--tk-text);
+    flex-shrink: 0;
+    transition: var(--tk-transition);
+}
+
+.inline-edit-btn:hover {
+    background: var(--tk-bg-hover);
+}
+
+/* Tab panels */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.is-active {
+    display: grid;
+}
+
+.profile-edit {
+    display: none !important;
+}
+
+/* ===== Admin ===== */
+.admin-grid {
+    display: grid;
+    gap: 16px;
+}
+
+/* ===== Post Create ===== */
+.gallery-fields {
+    display: none;
+    padding: 16px;
+    border-radius: var(--tk-radius);
+    background: var(--tk-bg-secondary);
+    margin: 12px 0;
+}
+
+/* ===== Responsive: Tablet ===== */
+@media (max-width: 1100px) {
+    .app-shell {
+        grid-template-columns: var(--tk-sidebar-collapsed) minmax(0, 1fr);
+    }
+
+    .brand {
+        justify-content: center;
+        font-size: 20px;
+    }
+
+    .brand span {
+        display: none;
+    }
+
+    .sidebar-search,
+    .sidebar-suggested,
+    .side-link span {
+        display: none;
+    }
+
+    .side-link {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .side-link.is-active::before {
+        display: none;
+    }
+
+    .tiktok-feed .reel-card {
+        grid-template-columns: minmax(0, min(340px, calc(100vw - 160px))) 68px;
+        width: min(460px, 100%);
+    }
+
+    .tiktok-feed .media-slider,
+    .tiktok-feed .post-copy,
+    .tiktok-feed .quick-comment {
+        width: min(340px, calc(100vw - 160px));
+    }
+
+    .tiktok-feed .media-slider {
+        height: min(60vh, 560px);
+        min-height: 340px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .profile-main,
+    .social-links,
+    .profile-skill-strip,
+    .profile-tabs-tiktok,
+    .profile-name-row,
+    .profile-action-row,
+    .profile-stats-inline {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .profile-sort-strip {
+        margin: 12px 0 14px;
+        justify-content: center;
+    }
+
+    .profile-post-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .post-detail,
+    .gallery-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-shell {
+        grid-template-columns: 220px 1fr;
+    }
+}
+
+/* ===== Responsive: Mobile ===== */
+@media (max-width: 768px) {
+    .app-shell {
+        display: block;
+        padding-bottom: 70px;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 50%;
+        right: auto;
+        bottom: 12px;
+        top: auto;
+        z-index: 80;
+        width: min(360px, calc(100vw - 32px));
+        height: 64px;
+        padding: 6px 10px;
+        border: 1px solid var(--tk-border-light);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(16px) saturate(1.2);
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+        transform: translateX(-50%);
+        flex-direction: row;
+        align-items: center;
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .brand,
+    .brand-sub,
+    .sidebar-search,
+    .sidebar-suggested {
+        display: none;
+    }
+
+    .side-nav {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+        margin: 0;
+        align-items: center;
+    }
+
+    .side-link {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 52px;
+        min-height: 52px;
+        padding: 8px;
+        border-radius: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .side-link.is-active {
+        background: var(--atu-bordo-ghost);
+        color: var(--atu-bordo);
+    }
+
+    .side-link.is-active::before {
+        display: none;
+    }
+
+    /* Hide secondary nav items on mobile bottom bar */
+    .side-link[href*="gallery.php"],
+    .side-link[href*="chat.php"],
+    .side-link[href*="settings.php"] {
+        display: none;
+    }
+
+    /* Center create/upload button styling */
+    .side-link[href*="post_create.php"] {
+        position: relative;
+        top: -10px;
+        background: var(--atu-bordo);
+        color: #fff !important;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        min-height: 56px;
+        box-shadow: 0 4px 14px rgba(139, 21, 56, 0.35);
+        flex: 0 0 auto;
+    }
+
+    .side-link[href*="post_create.php"]:hover {
+        transform: scale(1.08);
+        background: var(--atu-bordo-hover);
+    }
+
+    .side-link[href*="post_create.php"] svg {
+        stroke: #fff;
+        width: 24px;
+        height: 24px;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+        min-height: 52px;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .page {
+        width: calc(100% - 20px);
+        padding: 16px 0 80px;
+    }
+
+    .reel-card {
+        grid-template-columns: minmax(0, 1fr) 56px;
+        gap: 8px;
+    }
+
+    .tiktok-feed .reel-card {
+        grid-template-columns: minmax(0, 1fr) 54px;
+        width: 100%;
+        min-height: 100svh;
+        height: 100svh;
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .media-slider {
+        min-height: 340px;
+        max-height: 68vh;
+        border-radius: var(--tk-radius);
+    }
+
+    .tiktok-feed .media-slider {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100svh;
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .tiktok-feed .post-copy {
+        position: absolute;
+        left: 12px;
+        right: 66px;
+        bottom: 76px;
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 36px 0 0;
+        border-radius: 0;
+        background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+        pointer-events: none;
+    }
+
+    .tiktok-feed .post-copy h2 {
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+
+    .tiktok-feed .post-copy p {
+        font-size: 13px;
+    }
+
+    .tiktok-feed .tags {
+        margin: 6px 0 0;
+        gap: 4px;
+    }
+
+    .tiktok-feed .tags span {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .tiktok-feed .quick-comment {
+        display: none;
+    }
+
+    .tiktok-feed .post-author {
+        left: 12px;
+        top: 12px;
+    }
+
+    .tiktok-feed .reel-actions {
+        position: absolute;
+        right: 8px;
+        bottom: 100px;
+        z-index: 10;
+    }
+
+    .reel-nav {
+        display: none;
+    }
+
+    .round-action {
+        width: 48px;
+        min-height: 56px;
+    }
+
+    .round-action svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .round-action span {
+        font-size: 11px;
+    }
+
+    .feed-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .hero-actions {
+        width: 100%;
+    }
+
+    .hero-actions .btn {
+        flex: 1;
+    }
+
+    .profile-tabs {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .profile-tabs a {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .profile-name-row h1 {
+        font-size: 24px;
+    }
+
+    .social-links {
+        gap: 6px;
+    }
+
+    .social-links a {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .modal-shell {
+        padding: 12px;
+    }
+
+    .modal-card {
+        padding: 20px;
+    }
+
+    .chat-shell {
+        grid-template-columns: 1fr;
+        min-height: calc(100svh - 80px);
+        border-radius: 0;
+        border: 0;
+    }
+
+    .match-list {
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--tk-border-light);
+    }
+
+    .match-list h1 {
+        display: none;
+    }
+
+    .match-list a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .chat-window {
+        min-height: calc(100svh - 180px);
+        padding: 12px;
+    }
+
+    .messages {
+        padding: 8px 4px;
+    }
+
+    .message-form {
+        position: sticky;
+        bottom: 70px;
+        padding-top: 8px;
+        background: var(--tk-bg);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .gallery-detail {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .gallery-detail-media {
+        min-height: 300px;
+    }
+
+    .teammate-stage {
+        min-height: 600px;
+        padding: 14px 8px;
+    }
+
+    .team-card {
+        inset: 14px 0 auto;
+        width: calc(100% - 16px);
+    }
+
+    .team-card .media-slider {
+        min-height: 360px;
+    }
+
+    .team-actions {
+        gap: 10px;
+    }
+
+    .tinder-action, .tinder-action.pass, .tinder-action.like {
+        width: 56px;
+        height: 56px;
+    }
+
+    .profile-post-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .profile-sort-strip {
+        margin: 10px 0 14px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    body:has(.tiktok-feed) {
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+    }
+
+    body:has(.tiktok-feed) .topbar,
+    body:has(.tiktok-feed) .feed-hero {
+        display: none;
+    }
+
+    body:has(.tiktok-feed) .page {
+        width: 100%;
+        padding: 0;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .tiktok-feed {
+        min-height: 100svh;
+        gap: 0;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform;
+    }
+
+    .tiktok-feed .feed-card {
+        width: 100%;
+        min-height: 100svh;
+        height: 100svh;
+        padding: 0;
+        align-content: stretch;
+        opacity: 1;
+        filter: none;
+        transform: none;
+        scroll-snap-align: start;
+    }
+}
+
+/* ===== Recruitment Banner (Şəkil 1 CSS fix) ===== */
+.recruitment-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    border-radius: var(--tk-radius-lg);
+    background: linear-gradient(135deg, var(--atu-bordo), var(--atu-bordo-light));
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.recruitment-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect fill="white" width="100" height="100"/></svg>');
+}
+
+.recruitment-banner h3 {
+    font-size: 15px;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.recruitment-banner p {
+    font-size: 13px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+.recruitment-banner .qr-wrap {
+    position: relative;
+    z-index: 1;
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+/* Post type chip for feed cards */
+.post-author span {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: var(--tk-text-secondary);
+}
+
+.post-author span.recruitment-chip,
+.post-author a[href] + div span:contains('recruitment') {
+    background: var(--atu-bordo);
+    color: #fff;
+}
+
+
+/* ===== Post Detail Page v2 (0-dan redesign) ===== */
+.post-detail-v2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    max-width: 1160px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.post-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-media-wrap {
+    border-radius: var(--tk-radius-xl);
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    position: relative;
+}
+
+.post-media-wrap .media-slider {
+    width: 100%;
+    max-height: 640px;
+    aspect-ratio: 16 / 10;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.post-content-block {
+    padding: 4px 2px;
+}
+
+.post-content-block h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: var(--atu-text);
+}
+
+.post-content-block p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--atu-text-secondary);
+    margin-bottom: 14px;
+}
+
+.post-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--tk-border-light);
+    border-bottom: 1px solid var(--tk-border-light);
+    margin: 4px 0 16px;
+}
+
+.post-meta-row .post-avatar {
+    width: 44px;
+    height: 44px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.post-meta-row .author-info strong {
+    font-size: 15px;
+    font-weight: 700;
+    display: block;
+    line-height: 1.3;
+}
+
+.post-meta-row .author-info span {
+    font-size: 13px;
+    color: var(--atu-text-secondary);
+}
+
+.post-actions-bar {
+    display: flex;
+    gap: 8px;
+}
+
+.post-actions-bar .round-action {
+    flex-direction: row;
+    width: auto;
+    min-height: 44px;
+    padding: 0 16px;
+    gap: 6px;
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    font-size: 13px;
+}
+
+.post-actions-bar .round-action:hover {
+    background: var(--atu-bordo-ghost);
+    transform: scale(1.02);
+}
+
+.post-actions-bar .round-action svg {
+    width: 20px;
+    height: 20px;
+}
+
+.post-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 80px;
+}
+
+.author-card {
+    background: var(--tk-bg);
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-xl);
+    padding: 24px;
+    text-align: center;
+}
+
+.author-card .avatar.xl {
+    width: 96px;
+    height: 96px;
+    font-size: 36px;
+    margin: 0 auto 14px;
+}
+
+.author-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.author-card .handle {
+    font-size: 14px;
+    color: var(--atu-text-secondary);
+    margin-bottom: 16px;
+}
+
+.author-card .btn-primary {
+    width: 100%;
+    height: 44px;
+    border-radius: var(--tk-radius);
+}
+
+.comments-panel-v2 {
+    background: var(--tk-bg);
+    border: 1px solid var(--tk-border-light);
+    border-radius: var(--tk-radius-xl);
+    padding: 20px;
+}
+
+.comments-panel-v2 h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--tk-border-light);
+}
+
+.quick-comment-v2 {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.quick-comment-v2 input {
+    border-radius: var(--tk-radius-full);
+    background: var(--tk-bg-secondary);
+    border-color: transparent;
+    height: 42px;
+}
+
+@media (max-width: 1100px) {
+    .post-detail-v2 {
+        grid-template-columns: 1fr;
+    }
+    .post-sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .post-detail-v2 {
+        gap: 16px;
+    }
+    .post-media-wrap {
+        border-radius: var(--tk-radius);
+    }
+    .post-sidebar {
+        grid-template-columns: 1fr;
+    }
+    .post-actions-bar .round-action {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* ===== Desktop / Mobile Nav Visibility ===== */
+.desktop-nav { display: flex; }
+.mobile-nav { display: none; }
+
+@media (max-width: 768px) {
+    .desktop-nav { display: none !important; }
+    .mobile-nav { display: flex !important; }
+
+    /* Ensure mobile bottom bar only shows 5 items */
+    .mobile-nav .side-link {
+        flex: 1;
+        justify-content: center;
+    }
+}
